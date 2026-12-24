@@ -1,16 +1,14 @@
+import type {CatalogProduct} from '@/content/model';
 import {useTranslations} from 'next-intl';
 import {ArrowLeft, ArrowUpRight} from 'lucide-react';
 import {Link} from '@/i18n/navigation';
-import type {CatalogProduct} from '@/config/products';
 import ProductImageGallery from './ProductImageGallery';
 
 export default function ProductDetails({product}: {product: CatalogProduct}) {
   const t = useTranslations('ProductDetails');
-  const content = useTranslations('FeaturedProducts');
-  const categories = useTranslations('Categories');
   const images = [...(product.image ? [product.image] : []), ...(product.additionalImages ?? [])];
-  const detailedDescription = product.detailedDescription ?? (product.detailedDescriptionKey ? content(product.detailedDescriptionKey) : undefined);
-  const customization = product.customization ?? (product.customizationKey ? content(product.customizationKey) : undefined);
+  const detailedDescription = product.detailedDescription;
+  const customization = product.customization;
   return (
     <main className="min-h-screen px-4 pb-12 sm:px-8 sm:pb-16" style={{paddingTop: 'calc(var(--swd-navigation-height) + 2rem)', backgroundColor: 'var(--swd-background)', color: 'var(--swd-foreground)'}}>
       <div className="@container mx-auto max-w-6xl">
@@ -18,11 +16,11 @@ export default function ProductDetails({product}: {product: CatalogProduct}) {
           <ArrowLeft size={18} aria-hidden="true" />{t('back')}
         </Link>
         <div className="grid min-w-0 grid-cols-1 items-start gap-8 @[48rem]:grid-cols-2">
-          <ProductImageGallery key={product.id} photos={images.map((image) => ({image, alt: image.altText ?? content(image.altKey)}))} />
+          <ProductImageGallery key={product.id} photos={images.map((image) => ({image, alt: image.altText}))} />
           <div className="min-w-0">
-            <p className="text-sm font-semibold" style={{color: 'var(--swd-primary)'}}>{categories(product.categoryKey)}</p>
-            <h1 className="mt-3 text-3xl font-bold [overflow-wrap:anywhere] sm:text-4xl">{product.name ?? content(product.nameKey)}</h1>
-            <p className="mt-5 leading-7">{product.description ?? content(product.descriptionKey)}</p>
+            <p className="text-sm font-semibold" style={{color: 'var(--swd-primary)'}}>{product.categoryLabel}</p>
+            <h1 className="mt-3 text-3xl font-bold [overflow-wrap:anywhere] sm:text-4xl">{product.name}</h1>
+            <p className="mt-5 leading-7">{product.description}</p>
             {detailedDescription && <section aria-labelledby="product-description-title" className="mt-8">
               <h2 id="product-description-title" className="text-xl font-semibold">{t('description')}</h2>
               <p className="mt-3 whitespace-pre-line leading-7">{detailedDescription}</p>

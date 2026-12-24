@@ -1,0 +1,825 @@
+{
+  "media_assets": [
+    {
+      "id": "category-cakes",
+      "kind": "photo",
+      "path": "/branding/flyer.jpeg",
+      "width": 1132,
+      "height": 1600,
+      "crop": {
+        "x": 700,
+        "y": 760,
+        "width": 400,
+        "height": 400
+      },
+      "example": false,
+      "ai": false,
+      "state": "published"
+    },
+    {
+      "id": "category-cupcakes",
+      "kind": "photo",
+      "path": "/images/categories/screenshot_insta.png",
+      "width": 1666,
+      "height": 1738,
+      "crop": null,
+      "example": false,
+      "ai": false,
+      "state": "published"
+    },
+    {
+      "id": "category-custom-orders",
+      "kind": "photo",
+      "path": "/branding/flyer.jpeg",
+      "width": 1132,
+      "height": 1600,
+      "crop": {
+        "x": 570,
+        "y": 1180,
+        "width": 370,
+        "height": 370
+      },
+      "example": false,
+      "ai": false,
+      "state": "published"
+    },
+    {
+      "id": "red-rose-cake",
+      "kind": "photo",
+      "path": "/branding/flyer.jpeg",
+      "width": 1132,
+      "height": 1600,
+      "crop": {
+        "x": 700,
+        "y": 760,
+        "width": 400,
+        "height": 400
+      },
+      "example": false,
+      "ai": false,
+      "state": "published"
+    },
+    {
+      "id": "cupcake-assortment",
+      "kind": "photo",
+      "path": "/images/categories/screenshot_insta.png",
+      "width": 1666,
+      "height": 1738,
+      "crop": null,
+      "example": false,
+      "ai": false,
+      "state": "published"
+    },
+    {
+      "id": "personalised-pink-cake",
+      "kind": "photo",
+      "path": "/branding/flyer.jpeg",
+      "width": 1132,
+      "height": 1600,
+      "crop": {
+        "x": 570,
+        "y": 1180,
+        "width": 370,
+        "height": 370
+      },
+      "example": false,
+      "ai": false,
+      "state": "published"
+    },
+    {
+      "id": "celebration-example",
+      "kind": "photo",
+      "path": "/images/products/ai_celebration_cakes01.jpeg",
+      "width": 1254,
+      "height": 1254,
+      "crop": null,
+      "example": true,
+      "ai": true,
+      "state": "published"
+    },
+    {
+      "id": "pastel-cupcakes-example",
+      "kind": "photo",
+      "path": "/images/products/ai_cupcakes01.jpeg",
+      "width": 1200,
+      "height": 1369,
+      "crop": null,
+      "example": true,
+      "ai": true,
+      "state": "published"
+    },
+    {
+      "id": "themed-cake-example",
+      "kind": "photo",
+      "path": "/images/products/ai_custom_creations01.jpeg",
+      "width": 1095,
+      "height": 1200,
+      "crop": null,
+      "example": true,
+      "ai": true,
+      "state": "published"
+    },
+    {
+      "id": "wedding-cake-example",
+      "kind": "photo",
+      "path": "/images/products/ai_wedding_cakes.jpeg",
+      "width": 1920,
+      "height": 1920,
+      "crop": null,
+      "example": true,
+      "ai": true,
+      "state": "published"
+    },
+    {
+      "id": "gallery-rose-cake",
+      "kind": "photo",
+      "path": "/branding/flyer.jpeg",
+      "width": 1132,
+      "height": 1600,
+      "crop": {
+        "x": 700,
+        "y": 760,
+        "width": 400,
+        "height": 400
+      },
+      "example": false,
+      "ai": false,
+      "state": "published"
+    },
+    {
+      "id": "gallery-cupcake-stand",
+      "kind": "photo",
+      "path": "/images/categories/screenshot_insta.png",
+      "width": 1666,
+      "height": 1738,
+      "crop": null,
+      "example": false,
+      "ai": false,
+      "state": "published"
+    },
+    {
+      "id": "gallery-pink-cake",
+      "kind": "photo",
+      "path": "/branding/flyer.jpeg",
+      "width": 1132,
+      "height": 1600,
+      "crop": {
+        "x": 570,
+        "y": 1180,
+        "width": 370,
+        "height": 370
+      },
+      "example": false,
+      "ai": false,
+      "state": "published"
+    },
+    {
+      "id": "gallery-pearl-cake",
+      "kind": "photo",
+      "path": "/branding/flyer.jpeg",
+      "width": 1132,
+      "height": 1600,
+      "crop": {
+        "x": 620,
+        "y": 360,
+        "width": 380,
+        "height": 380
+      },
+      "example": false,
+      "ai": false,
+      "state": "published"
+    }
+  ],
+  "media_translations": [
+    {
+      "id": "category-cakes",
+      "locale": "en",
+      "alt": "A Stephworld Delights birthday cake with red roses, cream decoration, and a gold topper."
+    },
+    {
+      "id": "category-cakes",
+      "locale": "fr",
+      "alt": "Un gâteau d’anniversaire de Stephworld Delights avec des roses rouges, une décoration à la crème et une inscription dorée."
+    },
+    {
+      "id": "category-cakes",
+      "locale": "de",
+      "alt": "Ein Geburtstagskuchen von Stephworld Delights mit roten Rosen, Cremeverzierung und einem goldenen Stecker."
+    },
+    {
+      "id": "category-cupcakes",
+      "locale": "en",
+      "alt": "Cupcakes with turquoise and cream icing on a tiered gold stand."
+    },
+    {
+      "id": "category-cupcakes",
+      "locale": "fr",
+      "alt": "Des cupcakes au glaçage turquoise et crème sur un présentoir doré à étages."
+    },
+    {
+      "id": "category-cupcakes",
+      "locale": "de",
+      "alt": "Cupcakes mit türkisfarbener und cremefarbener Verzierung auf einer goldenen Etagere."
+    },
+    {
+      "id": "category-custom-orders",
+      "locale": "en",
+      "alt": "A pink personalized cake with butterflies and name decorations from the Stephworld Delights flyer."
+    },
+    {
+      "id": "category-custom-orders",
+      "locale": "fr",
+      "alt": "Un gâteau rose personnalisé avec des papillons et des prénoms, issu du dépliant de Stephworld Delights."
+    },
+    {
+      "id": "category-custom-orders",
+      "locale": "de",
+      "alt": "Ein rosa personalisierter Kuchen mit Schmetterlingen und Namen aus dem Flyer von Stephworld Delights."
+    },
+    {
+      "id": "red-rose-cake",
+      "locale": "en",
+      "alt": "A birthday cake with red roses, white swirled decoration, and a gold Happy Birthday topper."
+    },
+    {
+      "id": "red-rose-cake",
+      "locale": "fr",
+      "alt": "Un gâteau d’anniversaire avec des roses rouges, des volutes blanches et une inscription Happy Birthday dorée."
+    },
+    {
+      "id": "red-rose-cake",
+      "locale": "de",
+      "alt": "Ein Geburtstagskuchen mit roten Rosen, weißen geschwungenen Verzierungen und einem goldenen Happy-Birthday-Stecker."
+    },
+    {
+      "id": "cupcake-assortment",
+      "locale": "en",
+      "alt": "A tiered gold stand holding cupcakes with turquoise and cream-coloured decorations."
+    },
+    {
+      "id": "cupcake-assortment",
+      "locale": "fr",
+      "alt": "Un présentoir doré à étages avec des cupcakes aux décorations turquoise et crème."
+    },
+    {
+      "id": "cupcake-assortment",
+      "locale": "de",
+      "alt": "Eine goldene Etagere mit Cupcakes mit türkisfarbenen und cremefarbenen Verzierungen."
+    },
+    {
+      "id": "personalised-pink-cake",
+      "locale": "en",
+      "alt": "A two-tier pink cake with butterfly decorations and the names Kira and Dahlia."
+    },
+    {
+      "id": "personalised-pink-cake",
+      "locale": "fr",
+      "alt": "Un gâteau rose à deux étages avec des papillons et les prénoms Kira et Dahlia."
+    },
+    {
+      "id": "personalised-pink-cake",
+      "locale": "de",
+      "alt": "Ein zweistöckiger rosa Kuchen mit Schmetterlingen und den Namen Kira und Dahlia."
+    },
+    {
+      "id": "celebration-example",
+      "locale": "en",
+      "alt": "AI presentation image of an ivory celebration cake with gold decoration and a white rose."
+    },
+    {
+      "id": "celebration-example",
+      "locale": "fr",
+      "alt": "Image de présentation IA d’un gâteau ivoire décoré d’or et d’une rose blanche."
+    },
+    {
+      "id": "celebration-example",
+      "locale": "de",
+      "alt": "KI-Präsentationsbild einer elfenbeinfarbenen Festtorte mit Golddekor und einer weißen Rose."
+    },
+    {
+      "id": "pastel-cupcakes-example",
+      "locale": "en",
+      "alt": "AI presentation image of cupcakes with pastel pink, cream, and green decoration."
+    },
+    {
+      "id": "pastel-cupcakes-example",
+      "locale": "fr",
+      "alt": "Image de présentation IA de cupcakes décorés en rose pastel, crème et vert."
+    },
+    {
+      "id": "pastel-cupcakes-example",
+      "locale": "de",
+      "alt": "KI-Präsentationsbild von Cupcakes mit pastellrosa, cremefarbenem und grünem Dekor."
+    },
+    {
+      "id": "themed-cake-example",
+      "locale": "en",
+      "alt": "AI presentation image of an orange and yellow tiered cake with animal-themed toppers."
+    },
+    {
+      "id": "themed-cake-example",
+      "locale": "fr",
+      "alt": "Image de présentation IA d’un gâteau à étages orange et jaune avec des figurines d’animaux."
+    },
+    {
+      "id": "themed-cake-example",
+      "locale": "de",
+      "alt": "KI-Präsentationsbild einer orange-gelben mehrstöckigen Torte mit Tierfiguren."
+    },
+    {
+      "id": "wedding-cake-example",
+      "locale": "en",
+      "alt": "AI presentation image of a three-tier white cake beside pink flowers."
+    },
+    {
+      "id": "wedding-cake-example",
+      "locale": "fr",
+      "alt": "Image de présentation IA d’un gâteau blanc à trois étages à côté de fleurs roses."
+    },
+    {
+      "id": "wedding-cake-example",
+      "locale": "de",
+      "alt": "KI-Präsentationsbild einer weißen dreistöckigen Torte neben rosa Blumen."
+    },
+    {
+      "id": "gallery-rose-cake",
+      "locale": "en",
+      "alt": "A birthday cake with red roses, white decorations, and a gold birthday topper."
+    },
+    {
+      "id": "gallery-rose-cake",
+      "locale": "fr",
+      "alt": "Un gâteau d’anniversaire avec des roses rouges, des décorations blanches et une inscription dorée."
+    },
+    {
+      "id": "gallery-rose-cake",
+      "locale": "de",
+      "alt": "Ein Geburtstagskuchen mit roten Rosen, weißen Verzierungen und einem goldenen Geburtstagsstecker."
+    },
+    {
+      "id": "gallery-cupcake-stand",
+      "locale": "en",
+      "alt": "Cupcakes with turquoise and cream-coloured decorations on a tiered gold stand."
+    },
+    {
+      "id": "gallery-cupcake-stand",
+      "locale": "fr",
+      "alt": "Des cupcakes aux décorations turquoise et crème sur un présentoir doré à étages."
+    },
+    {
+      "id": "gallery-cupcake-stand",
+      "locale": "de",
+      "alt": "Cupcakes mit türkisfarbenen und cremefarbenen Verzierungen auf einer goldenen Etagere."
+    },
+    {
+      "id": "gallery-pink-cake",
+      "locale": "en",
+      "alt": "A two-tier pink cake with butterflies and decorative names."
+    },
+    {
+      "id": "gallery-pink-cake",
+      "locale": "fr",
+      "alt": "Un gâteau rose à deux étages avec des papillons et des prénoms décoratifs."
+    },
+    {
+      "id": "gallery-pink-cake",
+      "locale": "de",
+      "alt": "Ein zweistöckiger rosa Kuchen mit Schmetterlingen und dekorativen Namen."
+    },
+    {
+      "id": "gallery-pearl-cake",
+      "locale": "en",
+      "alt": "A white cake with pearl-style decorations and gold initials."
+    },
+    {
+      "id": "gallery-pearl-cake",
+      "locale": "fr",
+      "alt": "Un gâteau blanc avec des décorations en forme de perles et des initiales dorées."
+    },
+    {
+      "id": "gallery-pearl-cake",
+      "locale": "de",
+      "alt": "Ein weißer Kuchen mit perlenförmigen Verzierungen und goldenen Initialen."
+    }
+  ],
+  "categories": [
+    {
+      "id": "cakes",
+      "slug": "cakes",
+      "position": 0,
+      "cover_id": "category-cakes",
+      "custom_inquiry": false,
+      "state": "published"
+    },
+    {
+      "id": "cupcakes",
+      "slug": "cupcakes",
+      "position": 1,
+      "cover_id": "category-cupcakes",
+      "custom_inquiry": false,
+      "state": "published"
+    },
+    {
+      "id": "custom-orders",
+      "slug": "custom-orders",
+      "position": 2,
+      "cover_id": "category-custom-orders",
+      "custom_inquiry": true,
+      "state": "published"
+    }
+  ],
+  "category_translations": [
+    {
+      "id": "cakes",
+      "locale": "en",
+      "label": "Cakes",
+      "description": "Explore cakes for your memorable moments."
+    },
+    {
+      "id": "cakes",
+      "locale": "fr",
+      "label": "Gâteaux",
+      "description": "Découvrez des gâteaux pour vos moments inoubliables."
+    },
+    {
+      "id": "cakes",
+      "locale": "de",
+      "label": "Kuchen",
+      "description": "Entdecken Sie Kuchen für unvergessliche Momente."
+    },
+    {
+      "id": "cupcakes",
+      "locale": "en",
+      "label": "Cupcakes",
+      "description": "Discover our cupcake creations."
+    },
+    {
+      "id": "cupcakes",
+      "locale": "fr",
+      "label": "Cupcakes",
+      "description": "Découvrez nos créations de cupcakes."
+    },
+    {
+      "id": "cupcakes",
+      "locale": "de",
+      "label": "Cupcakes",
+      "description": "Entdecken Sie unsere Cupcake-Kreationen."
+    },
+    {
+      "id": "custom-orders",
+      "locale": "en",
+      "label": "Custom Orders",
+      "description": "Explore ideas for a creation of your own."
+    },
+    {
+      "id": "custom-orders",
+      "locale": "fr",
+      "label": "Commandes personnalisées",
+      "description": "Explorez des idées pour une création à votre image."
+    },
+    {
+      "id": "custom-orders",
+      "locale": "de",
+      "label": "Individuelle Bestellungen",
+      "description": "Entdecken Sie Ideen für Ihre eigene Kreation."
+    }
+  ],
+  "products": [
+    {
+      "id": "red-rose-cake",
+      "slug": "red-rose-cake",
+      "position": 1,
+      "featured": true,
+      "category_id": "cakes",
+      "state": "published"
+    },
+    {
+      "id": "cupcake-assortment",
+      "slug": "cupcake-assortment",
+      "position": 2,
+      "featured": true,
+      "category_id": "cupcakes",
+      "state": "published"
+    },
+    {
+      "id": "personalised-pink-cake",
+      "slug": "personalised-pink-cake",
+      "position": 3,
+      "featured": true,
+      "category_id": "custom-orders",
+      "state": "published"
+    },
+    {
+      "id": "celebration-example",
+      "slug": "celebration-example",
+      "position": 4,
+      "featured": false,
+      "category_id": "cakes",
+      "state": "published"
+    },
+    {
+      "id": "pastel-cupcakes-example",
+      "slug": "pastel-cupcakes-example",
+      "position": 5,
+      "featured": false,
+      "category_id": "cupcakes",
+      "state": "published"
+    },
+    {
+      "id": "themed-cake-example",
+      "slug": "themed-cake-example",
+      "position": 6,
+      "featured": false,
+      "category_id": "custom-orders",
+      "state": "published"
+    },
+    {
+      "id": "wedding-cake-example",
+      "slug": "wedding-cake-example",
+      "position": 7,
+      "featured": false,
+      "category_id": "cakes",
+      "state": "published"
+    }
+  ],
+  "product_translations": [
+    {
+      "id": "red-rose-cake",
+      "locale": "en",
+      "name": "Birthday cake with red roses",
+      "description": "Swirled decoration, red roses, and a gold birthday topper."
+    },
+    {
+      "id": "red-rose-cake",
+      "locale": "fr",
+      "name": "Gâteau d’anniversaire aux roses rouges",
+      "description": "Des décorations en volutes, des roses rouges et une inscription d’anniversaire dorée."
+    },
+    {
+      "id": "red-rose-cake",
+      "locale": "de",
+      "name": "Geburtstagskuchen mit roten Rosen",
+      "description": "Geschwungene Verzierungen, rote Rosen und ein goldener Geburtstagsstecker."
+    },
+    {
+      "id": "cupcake-assortment",
+      "locale": "en",
+      "name": "Cupcake assortment",
+      "description": "Turquoise and cream-coloured decorations arranged on a tiered gold stand."
+    },
+    {
+      "id": "cupcake-assortment",
+      "locale": "fr",
+      "name": "Assortiment de cupcakes",
+      "description": "Des décorations turquoise et crème sur un présentoir doré à étages."
+    },
+    {
+      "id": "cupcake-assortment",
+      "locale": "de",
+      "name": "Cupcake-Auswahl",
+      "description": "Türkisfarbene und cremefarbene Verzierungen auf einer goldenen Etagere."
+    },
+    {
+      "id": "personalised-pink-cake",
+      "locale": "en",
+      "name": "Personalised pink cake",
+      "description": "Two pink tiers with butterflies and decorative names."
+    },
+    {
+      "id": "personalised-pink-cake",
+      "locale": "fr",
+      "name": "Gâteau rose personnalisé",
+      "description": "Deux étages roses avec des papillons et des prénoms décoratifs."
+    },
+    {
+      "id": "personalised-pink-cake",
+      "locale": "de",
+      "name": "Personalisierter rosa Kuchen",
+      "description": "Zwei rosa Etagen mit Schmetterlingen und dekorativen Namen."
+    },
+    {
+      "id": "celebration-example",
+      "locale": "en",
+      "name": "Celebration cake concept",
+      "description": "Presentation example: an ivory cake with gold accents and a white rose."
+    },
+    {
+      "id": "celebration-example",
+      "locale": "fr",
+      "name": "Concept de gâteau de fête",
+      "description": "Exemple de présentation : un gâteau ivoire avec des touches dorées et une rose blanche."
+    },
+    {
+      "id": "celebration-example",
+      "locale": "de",
+      "name": "Festtorten-Konzept",
+      "description": "Präsentationsbeispiel: eine elfenbeinfarbene Torte mit goldenen Akzenten und einer weißen Rose."
+    },
+    {
+      "id": "pastel-cupcakes-example",
+      "locale": "en",
+      "name": "Pastel cupcake concept",
+      "description": "Presentation example: cupcakes with pink, cream, and green piped decoration."
+    },
+    {
+      "id": "pastel-cupcakes-example",
+      "locale": "fr",
+      "name": "Concept de cupcakes pastel",
+      "description": "Exemple de présentation : des cupcakes avec une décoration pochée rose, crème et verte."
+    },
+    {
+      "id": "pastel-cupcakes-example",
+      "locale": "de",
+      "name": "Pastell-Cupcake-Konzept",
+      "description": "Präsentationsbeispiel: Cupcakes mit rosa, cremefarbenem und grünem Spritzdekor."
+    },
+    {
+      "id": "themed-cake-example",
+      "locale": "en",
+      "name": "Themed cake concept",
+      "description": "Presentation example: a tiered cake with sunset colours and animal-themed toppers."
+    },
+    {
+      "id": "themed-cake-example",
+      "locale": "fr",
+      "name": "Concept de gâteau à thème",
+      "description": "Exemple de présentation : un gâteau à étages aux couleurs du coucher de soleil avec des figurines d’animaux."
+    },
+    {
+      "id": "themed-cake-example",
+      "locale": "de",
+      "name": "Motivtorten-Konzept",
+      "description": "Präsentationsbeispiel: eine mehrstöckige Torte in Sonnenuntergangsfarben mit Tierfiguren."
+    },
+    {
+      "id": "wedding-cake-example",
+      "locale": "en",
+      "name": "Wedding cake concept",
+      "description": "Presentation example: a three-tier white cake with soft pink floral styling."
+    },
+    {
+      "id": "wedding-cake-example",
+      "locale": "fr",
+      "name": "Concept de gâteau de mariage",
+      "description": "Exemple de présentation : un gâteau blanc à trois étages accompagné de fleurs rose pâle."
+    },
+    {
+      "id": "wedding-cake-example",
+      "locale": "de",
+      "name": "Hochzeitstorten-Konzept",
+      "description": "Präsentationsbeispiel: eine weiße dreistöckige Torte mit zartrosa Blumendekoration."
+    }
+  ],
+  "product_media": [
+    {
+      "product_id": "red-rose-cake",
+      "media_id": "red-rose-cake",
+      "position": 0
+    },
+    {
+      "product_id": "cupcake-assortment",
+      "media_id": "cupcake-assortment",
+      "position": 0
+    },
+    {
+      "product_id": "personalised-pink-cake",
+      "media_id": "personalised-pink-cake",
+      "position": 0
+    },
+    {
+      "product_id": "celebration-example",
+      "media_id": "celebration-example",
+      "position": 0
+    },
+    {
+      "product_id": "pastel-cupcakes-example",
+      "media_id": "pastel-cupcakes-example",
+      "position": 0
+    },
+    {
+      "product_id": "themed-cake-example",
+      "media_id": "themed-cake-example",
+      "position": 0
+    },
+    {
+      "product_id": "wedding-cake-example",
+      "media_id": "wedding-cake-example",
+      "position": 0
+    }
+  ],
+  "gallery_items": [
+    {
+      "id": "rose-cake",
+      "position": 10,
+      "homepage": true,
+      "category_id": "cakes",
+      "media_id": "gallery-rose-cake",
+      "state": "published"
+    },
+    {
+      "id": "cupcake-stand",
+      "position": 20,
+      "homepage": true,
+      "category_id": "cupcakes",
+      "media_id": "gallery-cupcake-stand",
+      "state": "published"
+    },
+    {
+      "id": "pink-cake",
+      "position": 30,
+      "homepage": true,
+      "category_id": "custom-orders",
+      "media_id": "gallery-pink-cake",
+      "state": "published"
+    },
+    {
+      "id": "pearl-cake",
+      "position": 40,
+      "homepage": true,
+      "category_id": "cakes",
+      "media_id": "gallery-pearl-cake",
+      "state": "published"
+    }
+  ],
+  "gallery_translations": [
+    {
+      "id": "rose-cake",
+      "locale": "en",
+      "title": "Birthday cake with red roses",
+      "description": "Red roses, white swirls, and a gold birthday topper."
+    },
+    {
+      "id": "rose-cake",
+      "locale": "fr",
+      "title": "Gâteau d’anniversaire aux roses rouges",
+      "description": "Des roses rouges, des volutes blanches et une inscription d’anniversaire dorée."
+    },
+    {
+      "id": "rose-cake",
+      "locale": "de",
+      "title": "Geburtstagskuchen mit roten Rosen",
+      "description": "Rote Rosen, weiße Verzierungen und ein goldener Geburtstagsstecker."
+    },
+    {
+      "id": "cupcake-stand",
+      "locale": "en",
+      "title": "Cupcake assortment",
+      "description": "Turquoise and cream-coloured decorations on a tiered gold stand."
+    },
+    {
+      "id": "cupcake-stand",
+      "locale": "fr",
+      "title": "Assortiment de cupcakes",
+      "description": "Des décorations turquoise et crème sur un présentoir doré à étages."
+    },
+    {
+      "id": "cupcake-stand",
+      "locale": "de",
+      "title": "Cupcake-Auswahl",
+      "description": "Türkisfarbene und cremefarbene Verzierungen auf einer goldenen Etagere."
+    },
+    {
+      "id": "pink-cake",
+      "locale": "en",
+      "title": "Personalised pink cake",
+      "description": "Butterflies and decorative names across two pink tiers."
+    },
+    {
+      "id": "pink-cake",
+      "locale": "fr",
+      "title": "Gâteau rose personnalisé",
+      "description": "Des papillons et des prénoms décoratifs sur deux étages roses."
+    },
+    {
+      "id": "pink-cake",
+      "locale": "de",
+      "title": "Personalisierter rosa Kuchen",
+      "description": "Schmetterlinge und dekorative Namen auf zwei rosa Etagen."
+    },
+    {
+      "id": "pearl-cake",
+      "locale": "en",
+      "title": "White decorated cake",
+      "description": "Pearl-style decorations and gold initials on a white cake."
+    },
+    {
+      "id": "pearl-cake",
+      "locale": "fr",
+      "title": "Gâteau blanc décoré",
+      "description": "Des décorations en forme de perles et des initiales dorées sur un gâteau blanc."
+    },
+    {
+      "id": "pearl-cake",
+      "locale": "de",
+      "title": "Weißer verzierter Kuchen",
+      "description": "Perlenförmige Verzierungen und goldene Initialen auf einem weißen Kuchen."
+    }
+  ],
+  "site_settings": [
+    {
+      "id": "business-name",
+      "value": "Stephworld Delights",
+      "state": "published"
+    }
+  ]
+}

@@ -1,13 +1,13 @@
+import type {CatalogProduct} from '@/content/model';
 import {useTranslations} from 'next-intl';
 import {ArrowUpRight} from 'lucide-react';
 import {Link} from '@/i18n/navigation';
 import {aboutContent, type AboutContent, type AboutText} from '@/config/about';
-import {catalogProducts} from '@/config/products';
 import {footerContent} from '@/config/footer';
 import ProductCard from '@/components/products/ProductCard';
 import AboutPhotograph from './AboutPhotograph';
 
-export default function AboutPageContent({content = aboutContent}: {content?: AboutContent}) {
+export default function AboutPageContent({content = aboutContent, catalogProducts}: {catalogProducts: CatalogProduct[]; content?: AboutContent}) {
   const t = useTranslations('About');
   const navigation = useTranslations('Navigation');
   const text = (value: AboutText) => value.text ?? t(value.key);

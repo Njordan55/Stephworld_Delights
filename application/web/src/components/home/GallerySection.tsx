@@ -1,18 +1,22 @@
 "use client";
 
+import type {GalleryItem} from '@/content/model';
 import Image from 'next/image';
 import {ArrowLeft, ArrowRight, ArrowUpRight, Camera, Expand, X} from 'lucide-react';
 import {useEffect, useId, useRef, useState} from 'react';
 import type {KeyboardEvent} from 'react';
 import {useTranslations} from 'next-intl';
 import {Link} from '@/i18n/navigation';
-import {galleryItems, type GalleryItem} from '@/config/gallery';
 
-type Props = {items?: readonly GalleryItem[]; viewAllHref?: string};
+type Props = {items: readonly GalleryItem[]; viewAllHref?: string};
 
 function GalleryImage({item, alt, enlarged = false}: {item: GalleryItem; alt: string; enlarged?: boolean}) {
   const image = item.image;
   if (!image) return null;
+  if (enlarged && image.video) return (
+    <video key={image.video.src} className="h-full w-full object-contain" controls playsInline
+      preload="metadata" poster={image.src} src={image.video.src} aria-label={alt} />
+  );
   const crop = image.crop;
   return <Image src={image.src} width={image.width} height={image.height} alt={alt}
     loading={enlarged ? 'eager' : 'lazy'}
@@ -23,9 +27,8 @@ function GalleryImage({item, alt, enlarged = false}: {item: GalleryItem; alt: st
     style={crop ? {width: `${image.width / crop.width * 100}%`, maxWidth: 'none', height: 'auto', left: `${-crop.x / crop.width * 100}%`, top: `${-crop.y / crop.height * 100}%`} : undefined} />;
 }
 
-export default function GallerySection({items = galleryItems, viewAllHref}: Props) {
+export default function GallerySection({items, viewAllHref}: Props) {
   const t = useTranslations('Gallery');
-  const categories = useTranslations('Categories');
   const visibleItems = items.filter((item) => item.showOnHomepage).sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
   const previewItems = visibleItems.filter((item) => item.image);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -87,9 +90,9 @@ export default function GallerySection({items = galleryItems, viewAllHref}: Prop
       if (item) setSelectedId(item.id);
     }
   }
-  const alt = (item: GalleryItem) => item.altText ?? t(item.altKey);
-  const title = (item: GalleryItem) => item.title ?? (item.titleKey ? t(item.titleKey) : alt(item));
-  const description = active?.description ?? (active?.descriptionKey ? t(active.descriptionKey) : undefined);
+  const alt = (item: GalleryItem) => item.altText;
+  const title = (item: GalleryItem) => item.title ?? alt(item);
+  const description = active?.description;
   const iconButtonClassName = 'flex h-11 w-11 shrink-0 items-center justify-center border transition-colors hover:bg-[var(--swd-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--swd-primary)] disabled:opacity-40';
   const iconButtonStyle = {borderColor: 'var(--swd-border)', borderRadius: 'var(--swd-radius-default)', transitionDuration: 'var(--swd-quick-transition-duration)'};
   if (!visibleItems.length) return null;
@@ -120,9 +123,9 @@ export default function GallerySection({items = galleryItems, viewAllHref}: Prop
                 {item.image && <span className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center border transition-opacity group-hover:opacity-80"
                   style={{backgroundColor: 'var(--swd-background)', borderColor: 'var(--swd-border)', borderRadius: 'var(--swd-radius-default)', transitionDuration: 'var(--swd-quick-transition-duration)'}}><Expand size={18} aria-hidden="true" /></span>}
               </button>
-              {(item.title || item.titleKey || item.categoryKey) && <figcaption className="mt-3">
-                {(item.title || item.titleKey) && <p className="text-sm font-semibold [overflow-wrap:anywhere]">{title(item)}</p>}
-                {item.categoryKey && <p className="mt-1 text-xs" style={{color: 'var(--swd-primary)'}}>{categories(item.categoryKey)}</p>}
+              {(item.title || item.categoryLabel) && <figcaption className="mt-3">
+                {(item.title) && <p className="text-sm font-semibold [overflow-wrap:anywhere]">{title(item)}</p>}
+                {item.categoryLabel && <p className="mt-1 text-xs" style={{color: 'var(--swd-primary)'}}>{item.categoryLabel}</p>}
               </figcaption>}
             </figure>
           ))}

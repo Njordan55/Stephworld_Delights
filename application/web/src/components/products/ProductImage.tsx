@@ -1,11 +1,15 @@
+import type {CatalogProduct} from '@/content/model';
 import Image from 'next/image';
-import type {ProductPresentation} from '@/config/products';
 
 export default function ProductImage({image, alt, enlarged = false}: {
-  image: NonNullable<ProductPresentation['image']>;
+  image: NonNullable<CatalogProduct['image']>;
   alt: string;
   enlarged?: boolean;
 }) {
+  if (enlarged && image.video) return (
+    <video key={image.video.src} className="h-full w-full object-contain" controls playsInline
+      preload="metadata" poster={image.src} src={image.video.src} aria-label={alt} />
+  );
   const crop = image.crop;
   // A persistent sidebar can keep details stacked at small desktop widths.
   const frameSize = enlarged ? '(max-width: 1279px) 100vw, 50vw' : '(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 34vw';

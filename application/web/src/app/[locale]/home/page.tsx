@@ -1,3 +1,4 @@
+import {getContent} from '@/content/server';
 import {prepareLocale} from "@/i18n/server";
 import HeroSection from "@/components/home/HeroSection";
 import CategorySection from "@/components/home/CategorySection";
@@ -9,13 +10,14 @@ import GallerySection from "@/components/home/GallerySection";
 
 
 export default async function HomePage({params}: {params: Promise<{locale: string}>}) {
-  await prepareLocale(params);
+  const locale = await prepareLocale(params);
+  const data = await getContent(locale);
   return (
     <main>
       <HeroSection />
-      <GallerySection />
-      <CategorySection />
-      <FeaturedProducts />
+      <GallerySection items={data.gallery} />
+      <CategorySection categories={data.categories} />
+      <FeaturedProducts products={data.products.filter(p => p.featured)} />
       <AboutPreview />
       <CustomOrdersSection />
     </main>

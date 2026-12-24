@@ -1,12 +1,12 @@
 'use client';
 
+import type {CatalogProduct} from '@/content/model';
 import {useId, useState} from 'react';
 import {useTranslations} from 'next-intl';
 import {Camera} from 'lucide-react';
-import type {ProductPresentation} from '@/config/products';
 import ProductImage from './ProductImage';
 
-export type ProductPhoto = {image: NonNullable<ProductPresentation['image']>; alt: string};
+export type ProductPhoto = {image: NonNullable<CatalogProduct['image']>; alt: string};
 
 export default function ProductImageGallery({photos}: {photos: readonly ProductPhoto[]}) {
   const [selected, setSelected] = useState(0);

@@ -11,7 +11,7 @@ export function localToday() {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 }
 
-export function validateInquiry(values: InquiryValues, today = localToday()): InquiryErrors {
+export function validateInquiry(values: InquiryValues, categorySlugs: readonly string[], today = localToday()): InquiryErrors {
   const errors: InquiryErrors = {};
   for (const field of ['firstName', 'lastName'] as const) {
     if (!values[field].trim()) errors[field] = 'required';
@@ -26,7 +26,7 @@ export function validateInquiry(values: InquiryValues, today = localToday()): In
   if (values.telephone.trim().length > 40) errors.telephone = 'phoneTooLong';
   if (!values.inquiryType) errors.inquiryType = 'required';
   else if (!inquiryTypes.includes(values.inquiryType as InquiryType)) errors.inquiryType = 'invalidType';
-  if (values.category && !['cakes', 'cupcakes', 'custom-orders'].includes(values.category)) errors.category = 'invalidCategory';
+  if (values.category && !categorySlugs.includes(values.category)) errors.category = 'invalidCategory';
   const length = values.message.trim().length;
   if (!length) errors.message = 'required';
   else if (length < 20) errors.message = 'messageTooShort';

@@ -1,7 +1,6 @@
+import {getContent} from '@/content/server';
 import {prepareLocale} from '@/i18n/server';
 import {getTranslations} from 'next-intl/server';
-import {findCatalogProduct} from '@/config/products';
-import {findProductCategory} from '@/config/categories';
 import {contactInformation, contactPlaceholders, getContactMethods} from '@/config/contact';
 import InquiryForm from '@/components/contact/InquiryForm';
 
@@ -10,12 +9,12 @@ export default async function ContactPage({params, searchParams}: {
   searchParams: Promise<{product?: string | string[]; category?: string | string[]}>;
 }) {
   const locale = await prepareLocale(params);
+  const data = await getContent(locale);
   const t = await getTranslations('Contact');
-  const products = await getTranslations('FeaturedProducts');
   const query = await searchParams;
-  const product = typeof query.product === 'string' ? findCatalogProduct(query.product) : undefined;
-  const category = product?.categorySlug ?? findProductCategory(typeof query.category === 'string' ? query.category : undefined)?.slug;
-  const inquiryType = product ? 'product-information' : category === 'custom-orders' ? 'custom-cake' : category ? 'product-information' : '';
+  const product = typeof query.product === 'string' ? data.products.find(p => p.slug === query.product) : undefined;
+  const category = product?.categorySlug ?? data.categories.find(c => c.slug === query.category)?.slug;
+  const inquiryType = product ? 'product-information' : data.categories.find(c => c.slug === category)?.customInquiry ? 'custom-cake' : category ? 'product-information' : '';
   const methods = getContactMethods();
   return (
     <main className="min-h-screen px-4 pb-12 sm:px-8 sm:pb-16" style={{paddingTop: 'calc(var(--swd-navigation-height) + 3rem)', backgroundColor: 'var(--swd-background)', color: 'var(--swd-foreground)'}}>
@@ -33,8 +32,8 @@ export default async function ContactPage({params, searchParams}: {
             {query.product !== undefined && !product && <p role="status" className="mt-5 text-sm leading-6">{t('unknownProduct')}</p>}
             {query.category !== undefined && !category && <p role="status" className="mt-5 text-sm leading-6">{t('unknownCategory')}</p>}
           </section>
-          <InquiryForm key={`${locale}:${product?.slug ?? ''}:${category ?? ''}`} category={category} inquiryType={inquiryType}
-            productName={product ? product.name ?? products(product.nameKey) : undefined} productSlug={product?.slug} />
+          <InquiryForm options={data.categories.map(({slug, label}) => ({slug, label}))} key={`${locale}:${product?.slug ?? ''}:${category ?? ''}`} category={category} inquiryType={inquiryType}
+            productName={product?.name} productSlug={product?.slug} />
         </div>
       </div>
     </main>

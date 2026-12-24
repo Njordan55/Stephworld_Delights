@@ -4,11 +4,10 @@ import {useEffect, useRef, useState} from 'react';
 import {useTranslations} from 'next-intl';
 import {inquiryTypes, validateInquiry, type InquiryErrors, type InquiryField, type InquiryValues} from '@/lib/inquiry-validation';
 
-export default function InquiryForm({category = '', inquiryType = '', productName, productSlug}: {
-  category?: string; inquiryType?: string; productName?: string; productSlug?: string;
+export default function InquiryForm({options, category = '', inquiryType = '', productName, productSlug}: {
+  options: {slug: string; label: string}[]; category?: string; inquiryType?: string; productName?: string; productSlug?: string;
 }) {
   const t = useTranslations('Contact');
-  const categories = useTranslations('Categories');
   const [values, setValues] = useState<InquiryValues>({firstName: '', lastName: '', region: '', state: '', email: '', telephone: '', inquiryType, category, message: '', eventDate: ''});
   const [errors, setErrors] = useState<InquiryErrors>({});
   const [checked, setChecked] = useState(false);
@@ -23,11 +22,11 @@ export default function InquiryForm({category = '', inquiryType = '', productNam
     setChecked(false);
   }
   function checkDetails() {
-    const next = validateInquiry(values);
+    const next = validateInquiry(values, options.map(option => option.slug));
     setErrors(next);setChecked(Object.keys(next).length === 0);
     if (Object.keys(next).length) requestAnimationFrame(() => form.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
   }
-  function validateField(field: InquiryField) {setErrors((previous) => ({...previous, [field]: validateInquiry(values)[field]}));}
+  function validateField(field: InquiryField) {setErrors((previous) => ({...previous, [field]: validateInquiry(values, options.map(option => option.slug))[field]}));}
   function attributes(field: InquiryField) {
     return {id: `inquiry-${field}`, name: field, value: values[field], 'aria-invalid': Boolean(errors[field]),
       'aria-describedby': [field === 'message' ? 'inquiry-message-help' : '', errors[field] ? `inquiry-${field}-error` : ''].filter(Boolean).join(' ') || undefined,
@@ -55,7 +54,7 @@ export default function InquiryForm({category = '', inquiryType = '', productNam
           <div><label htmlFor="inquiry-email" className="font-semibold">{t('email')}</label><input {...attributes('email')} type="email" required autoComplete="email" maxLength={254} placeholder={t('emailPlaceholder')} className={controlClass} style={controlStyle} />{error('email')}</div>
           <div><label htmlFor="inquiry-telephone" className="font-semibold">{t('phoneOptional')}</label><input {...attributes('telephone')} type="tel" autoComplete="tel" maxLength={40} placeholder={t('phonePlaceholder')} className={controlClass} style={controlStyle} />{error('telephone')}</div>
           <div><label htmlFor="inquiry-inquiryType" className="font-semibold">{t('inquiryType')}</label><select {...attributes('inquiryType')} required className={controlClass} style={controlStyle}><option value="">{t('selectType')}</option>{inquiryTypes.map((type) => <option key={type} value={type}>{t(`types.${type}`)}</option>)}</select>{error('inquiryType')}</div>
-          <div><label htmlFor="inquiry-category" className="font-semibold">{t('categoryOptional')}</label><select {...attributes('category')} className={controlClass} style={controlStyle}><option value="">{t('selectCategory')}</option><option value="cakes">{categories('cakes')}</option><option value="cupcakes">{categories('cupcakes')}</option><option value="custom-orders">{categories('customOrders')}</option></select>{error('category')}</div>
+          <div><label htmlFor="inquiry-category" className="font-semibold">{t('categoryOptional')}</label><select {...attributes('category')} className={controlClass} style={controlStyle}><option value="">{t('selectCategory')}</option>{options.map(option => <option key={option.slug} value={option.slug}>{option.label}</option>)}</select>{error('category')}</div>
           {values.inquiryType === 'custom-cake' && <div><label htmlFor="inquiry-eventDate" className="font-semibold">{t('eventDateOptional')}</label><input {...attributes('eventDate')} type="date" className={controlClass} style={controlStyle} /><p className="mt-2 text-sm leading-6">{t('dateNote')}</p>{error('eventDate')}</div>}
           <div><label htmlFor="inquiry-message" className="font-semibold">{t('message')}</label><textarea {...attributes('message')} required minLength={20} maxLength={2000} rows={6} placeholder={t('messagePlaceholder')} className={controlClass} style={controlStyle} /><p id="inquiry-message-help" className="mt-2 text-sm leading-6">{t('messageHelp')}</p>{error('message')}</div>
           {Object.values(errors).some(Boolean) && <p role="alert" className="text-sm font-semibold">{t('reviewErrors')}</p>}

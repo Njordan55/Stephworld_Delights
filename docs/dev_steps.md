@@ -828,3 +828,32 @@ The Contact workflow remains Testing, not Done, pending a successful required st
 Temporary artifacts: `/tmp/stephworld-navigation-check/contact-final.cjs`, `contact-final-results.json`, `contact-final-data.cjs`, `contact-final-nojs.cjs`, `contact-final-content.cjs`, `contact-final-references.cjs`, and `contact-final-*.png`.
 
 ### 2026-11-22 neu deployment for development branch.
+
+## Step 9.1 — Admin foundation and content architecture
+
+The current sequence supersedes earlier phase ordering for catalog work. The public design, locale prefixes, slugs and disabled inquiry submission remain unchanged.
+
+### Content sources
+
+- The default source is `application/web/src/content/seed.json`. It replaces the former product, featured-product, category and gallery configuration modules. It contains seven products, three categories, four gallery placements, localized text, a business-name setting and 14 media records. Several placements share the same local file with different crops or alt text. Keep the six underlying public assets in place until their storage replacements are verified.
+- Edit catalog copy in the snapshot before cutover and in database translation rows after cutover. The original message files remain for UI strings and compatibility. Missing translation rows fall back to English. A missing English and requested translation hides that product, category or media. Hero, About prose, contact channels, theme and footer remain configuration-driven. Site settings are available to the service for later integration.
+- `src/content/server.ts` reads the whole small catalog once per request. Supabase mode uses anonymous REST RPC with no persistent fetch cache. Do not send an administrator session to this reader. Errors surface instead of republishing stale local records. The next server request can resolve new product slugs. Revisit pagination and caching as the catalog grows.
+
+### Migration rehearsal and cutover (pending approval)
+
+1. Under Node 24 in `application/web`, run `node scripts/check-content.mjs`, `npm run check:i18n`, `npm run lint`, `npx tsc --noEmit --incremental false` and `npm run build`. Generate bootstrap SQL with `node scripts/content-seed.mjs > /tmp/stephworld-bootstrap.sql`. This only checks local files and writes SQL to stdout.
+2. In an isolated Supabase environment, review existing grants and policies. Apply `supabase/migrations/20261224000100_content.sql` once, then the reviewed bootstrap on an empty catalog. The insert-only bootstrap skips conflicts. Do not use it to synchronize later edits or restore deleted content. Compare all three locales, published counts, photos, example labels, inquiry links and 21 detail URLs before changing sources.
+3. Set server environment variables `CONTENT_SOURCE=supabase`, `SUPABASE_URL=https://<project-ref>.supabase.co` (no trailing slash) and `SUPABASE_PUBLISHABLE_KEY=sb_publishable_…`. Supply the origin at build time for Next Image and at runtime for REST. Initial configuration requires a build. Subsequent content publication does not. Keep credentials out of version control. Reverting to static mode restores the original snapshot, including any items subsequently withdrawn, so review before rollback.
+
+### Access and storage rules
+
+- Use invite-only Supabase Auth. Disable public registration. A trusted operator creates an active admin profile against a verified Auth UUID. Clients cannot grant themselves access. Check the user and active profile server-side on every future protected action. Use user-scoped sessions and RLS. Revoke access by deactivating the profile and invalidating sessions.
+- Anonymous readers see published rows only. A published media asset or setting is independently public. Never put secrets in site settings. Prepare changes as separate drafts until publication. Test direct REST requests as anonymous, ordinary, active and deactivated users before enabling writes.
+- Plan a private `catalog-drafts` bucket and a public `catalog` bucket. Only active admins can manage objects under `assets/`. Review other permissive storage policies. Validate MIME, decoded dimensions, bytes, duration and audio tracks before promoting approved files to new immutable paths. Store a photo poster for every video or clip. Keep originals private. Public bucket URLs remain accessible after database archival until files are removed and caches expire. Verify references before removal. No upload, transcoding or deletion workflow exists yet.
+
+### Roadmap
+
+1. **9.2** Verify migrations and RLS in an isolated Supabase environment, configure Auth, test session checks and storage boundaries, then verify the published reader with real REST responses.
+2. **9.3** Add protected administrator navigation and media ingestion, including poster generation, audio detection and caption handling.
+3. **9.4** Add category and product editing, localized drafts, preview, publication and archival.
+4. **9.5** Manage gallery ordering and business settings. Complete accessibility, browser, backup and deployment checks before release. Defer visual theme editing.

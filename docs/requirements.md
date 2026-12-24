@@ -6,7 +6,7 @@
 **Project:** Stephworld Delights  
 **Application:** Bakery and cake business website  
 **Architecture:** Modular, responsive, theme-independent  
-**Current Stage:** Digital Flyer & Portfolio — Internationalization
+**Current Stage:** Digital flyer and catalog — Step 9.1 Admin foundation
 
 ### 1.1 Project Objectives
 
@@ -30,10 +30,10 @@ The website must also provide an Admin Dashboard that allows authorized administ
 | Tailwind CSS | Styling and responsive layouts |
 | next-intl | Locale routing, messages, and language persistence |
 | Git / GitHub | Version control |
-| PostgreSQL | Proposed database |
-| Supabase | Proposed backend and storage provider |
+| PostgreSQL | Target database |
+| Supabase | Target backend, authentication and storage |
 
-**Note:** Database and backend providers have not yet been finalized.
+Supabase is the implementation target. The public site runs on local content by default. No project has been provisioned.
 
 ### 1.3 Architectural Principles
 
@@ -732,12 +732,15 @@ Administrators can configure and publish the website's appearance without editin
 
 ## Phase 9 — Product Management
 
-|||**Status:** |||
-|---|---|---|---|---|
-|[x] Next  | [ ]ongoing  | [ ]complet  | [ ]verification  |  [ ]done |
-|---|---|---|---|---|
+**Step 9.1** — Implemented locally. Live integration pending.
 
-Description: Planned
+- Serve Home, Products, product details, About and Contact from one server-side published catalog.
+- Preserve existing slugs and EN/FR/DE content. Use English when a translation row is missing.
+- Support ordered photographs, videos and short clips with posters, duration and optional sound.
+- Use draft, published and archived states. Restrict changes to active administrators.
+- Derive filters, labels, inquiry options and validation from published categories.
+- Make publications visible on the next server request without rebuilding in Supabase mode.
+- Keep the scope to a digital flyer and catalog. See [the implementation sequence](dev_steps.md#step-91--admin-foundation-and-content-architecture).
 
 ### Objective
 
@@ -750,23 +753,13 @@ Each product may contain:
 - Product name.
 - Product category.
 - Description.
-- Product images.
-- Price or price-on-request setting.
-- Availability.
+- Product photographs and video clips.
 - Display order.
 - Publication status.
 
 ### Initial Product Categories
 
-- Cakes.
-- Cupcakes.
-- Desserts.
-- Biscuits and cookies.
-- Sweet and savory appetizers.
-- Gift boxes.
-- Fruit platters.
-
-Categories must be editable by administrators.
+Cakes, Cupcakes and Custom Orders are seed data. Administrators must be able to add categories without editing application code.
 
 ### Tasks
 
@@ -872,7 +865,7 @@ A phase is considered complete only after its completion criteria have been veri
 | 6 | Admin Authentication and Dashboard | Planned |
 | 7 | Media Library and Content Editor | Planned |
 | 8 | Admin Design Studio | Planned |
-| 9 | Product Management | Planned |
+| 9 | Product Management | Foundation implemented locally |
 | 10 | Testing, Security and Deployment | Planned |
 
 ---

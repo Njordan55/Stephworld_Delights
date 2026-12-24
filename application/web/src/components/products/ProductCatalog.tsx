@@ -1,18 +1,17 @@
+import type {CategoryDefinition, CatalogProduct} from '@/content/model';
 import {useTranslations} from 'next-intl';
 import {ArrowUpRight} from 'lucide-react';
 import {Link} from '@/i18n/navigation';
-import {homeCategories} from '@/config/categories';
-import {catalogProducts, selectCatalogProducts, type CatalogProduct} from '@/config/products';
 import ProductCard from './ProductCard';
 
-export default function ProductCatalog({products = catalogProducts, categorySlug, invalidCategory = false}: {
-  products?: readonly CatalogProduct[];
+export default function ProductCatalog({products, homeCategories, categorySlug, invalidCategory = false}: {
+  homeCategories: CategoryDefinition[];
+  products: readonly CatalogProduct[];
   categorySlug?: string;
   invalidCategory?: boolean;
 }) {
   const t = useTranslations('Products');
-  const categories = useTranslations('Categories');
-  const visibleProducts = selectCatalogProducts(products, categorySlug);
+  const visibleProducts = products.filter(p => !categorySlug || p.categorySlug === categorySlug);
   const availableCategories = homeCategories.filter((category) => products.some((product) => product.categorySlug === category.slug));
   const filterClass = 'inline-flex min-h-11 max-w-full items-center rounded-[var(--swd-radius-default)] border px-4 py-2 text-sm font-semibold transition-colors hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--swd-primary)]';
   const filterStyle = (active: boolean) => ({
@@ -33,7 +32,7 @@ export default function ProductCatalog({products = catalogProducts, categorySlug
           {availableCategories.map((category) => (
             <Link key={category.slug} href={{pathname: '/products', query: {category: category.slug}}} scroll={false}
               aria-current={categorySlug === category.slug ? 'page' : undefined}
-              className={filterClass} style={filterStyle(categorySlug === category.slug)}>{categories(category.labelKey)}</Link>
+              className={filterClass} style={filterStyle(categorySlug === category.slug)}>{category.label}</Link>
           ))}
         </nav>
         {invalidCategory && <p className="mt-4 text-sm leading-6">{t('unknownCategory')}</p>}

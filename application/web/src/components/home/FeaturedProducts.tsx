@@ -1,10 +1,10 @@
+import type {CatalogProduct} from '@/content/model';
 import {ArrowUpRight} from 'lucide-react';
 import {useTranslations} from 'next-intl';
 import {Link} from '@/i18n/navigation';
 import ProductCard from '@/components/products/ProductCard';
-import {featuredProducts, type FeaturedProduct} from '@/config/featured-products';
 
-export default function FeaturedProducts({products = featuredProducts}: {products?: readonly FeaturedProduct[]}) {
+export default function FeaturedProducts({products}: {products: readonly CatalogProduct[]}) {
   const t = useTranslations('FeaturedProducts');
   if (!products.length) return null;
 
