@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
+    "check:supabase": "node scripts/check-supabase.mjs",
     "check:i18n": "node scripts/check-messages.mjs"
   },
   "engines": {

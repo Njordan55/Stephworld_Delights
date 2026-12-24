@@ -857,3 +857,26 @@ The current sequence supersedes earlier phase ordering for catalog work. The pub
 2. **9.3** Add protected administrator navigation and media ingestion, including poster generation, audio detection and caption handling.
 3. **9.4** Add category and product editing, localized drafts, preview, publication and archival.
 4. **9.5** Manage gallery ordering and business settings. Complete accessibility, browser, backup and deployment checks before release. Defer visual theme editing.
+
+## Step 9.2.1 — Supabase project setup
+
+Configuration is prepared locally. No remote resources, credentials or migrations are required for static mode. This step covers the anonymous catalog reader only. Node 24 provides fetch and timeouts. The existing Next.js server module calls the Supabase REST API directly, so no additional dependency or Supabase CLI is needed.
+
+### Local development
+
+1. Work in `application/web`. Leave the environment unset for local content, or copy `.env.example` to `.env.local` if that file does not exist. Keep `CONTENT_SOURCE=static` while the isolated project is empty.
+2. For later connection testing, obtain the development project URL and publishable key from the same Supabase project. Verify the project reference against the development dashboard. Set `SUPABASE_URL=https://<project-ref>.supabase.co` without a trailing slash and `SUPABASE_PUBLISHABLE_KEY` to the full `sb_publishable_` value. No password, service role, secret key, personal access token or user session is required. Do not use NEXT_PUBLIC_ variables.
+3. Only after the migration, access tests and content bootstrap are approved and complete, switch `CONTENT_SOURCE` to `supabase`. Restart the dev server with `npm run dev`. For production-style builds use the same environment at build and runtime. Invalid configuration stops startup or build. An unavailable RPC fails the request without serving stale seed content.
+4. Run `npm run check:supabase` for offline fixture tests. It does not read or verify live credentials. Use `git check-ignore -v .env.local` before storing local values. Only the empty example belongs in Git.
+
+### Vercel Preview
+
+In the linked web project's Settings → Environment Variables, scope all three variables to Preview for `feature/supabase-integration` only. Keep other previews and Production on static content. Leave development credentials out of Production. The configuration rejects Supabase mode when VERCEL_ENV is production. The application cannot determine project ownership from a URL, so verify the isolated project manually. Protect preview access and use non-sensitive test data because published catalog rows are anonymously readable.
+
+Environment changes take effect on a subsequent build and deployment. The build uses the URL to restrict Next Image to the project's public catalog assets. Changing the project or mode requires rebuilding. Publishing content on the same project does not.
+
+### Next milestone
+
+**9.2.2** Confirm the isolated development project and review existing roles, grants, exposed schemas and storage policies. With separate approval, rehearse the migration and anonymous access checks before importing any content. Keep authentication, administrator UI and production cutover for later steps.
+
+References: [Supabase API keys](https://supabase.com/docs/guides/getting-started/api-keys) and [Vercel environment variables](https://vercel.com/docs/environment-variables).
