@@ -21,7 +21,7 @@ export async function adminIdentity({origin, key}, token, request = fetch) {
   return Array.isArray(profiles) && profiles.length === 1 &&
     profiles[0]?.user_id === user.id && profiles[0].active === true &&
     ['admin','owner'].includes(profiles[0].role)
-    ? {id:user.id,role:profiles[0].role} : null;
+    ? {id:user.id,role:profiles[0].role === 'owner' ? 'owner' : 'admin',email:typeof user.email === 'string' ? user.email : ''} : null;
 }
 
 export async function activeAdmin(config, token, request = fetch) {

@@ -37,7 +37,7 @@ Keep protected pages in the (protected) route group. Call requireAdmin in each p
 
 ## Vercel and validation
 
-- Configure only the development Vercel project. Set the five catalog variables at build and runtime for Preview scoped to feature/admin-authentication. Keep develop in its existing development Production scope. Use Node 24, application/web as root and HTTPS on the actual preview hostname. Never supply an operator key. No OAuth callback or redirect allowlist entry is required for the code forms.
+- Configure only the development Vercel project. Set the five catalog variables at build and runtime for Preview scoped to the current approved development branch (feature/admin-layout for Phase 9.4). Keep develop in its existing development Production scope. Use Node 24, application/web as root and HTTPS on the actual preview hostname. Never supply an operator key. No OAuth callback or redirect allowlist entry is required for the code forms.
 - **Success** — After an approved deployment, test an approved account on all three locales, sign out, reload a protected URL and verify HTTP 401 on /api/admin/session. Confirm product pages still work without cookies.
 - **Failure** — For a 403, verify the HTTPS origin and Host match. For an unavailable login, verify branch, project and Supabase mode. For missing cookies, check HTTPS and cookie attributes. Do not relax origin checks or enable broad preview secrets.
 - In application/web run npm run lint, npm run check:i18n, npm run check:supabase, node scripts/check-content.mjs, npx tsc --noEmit --incremental false and npm run build -- --webpack. Against the running app use node scripts/check-admin.mjs 3000 and node scripts/check-routes.mjs 3000. The anonymous tests require no operator file.

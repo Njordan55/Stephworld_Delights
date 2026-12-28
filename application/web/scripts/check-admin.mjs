@@ -6,6 +6,11 @@ function request(path,options = {}) {
 }
 for (const locale of ['en','fr','de']) {
   const path = '/' + locale + '/admin';
+  for (const slug of ['media','categories','products','gallery','business-settings','account']) {
+    const guarded = await request(path + '/' + slug);
+    assert.equal(guarded.status,307);
+    assert.equal(guarded.headers.get('location'),path + '/login');
+  }
   const page = await request(path);
   assert.equal(page.status,307);
   assert.equal(page.headers.get('location'),path + '/login');

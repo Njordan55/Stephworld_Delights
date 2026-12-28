@@ -22,6 +22,7 @@ for (const override of [
 const config = catalogConfig({...env, VERCEL_ENV: 'preview'});
 assert.deepEqual(catalogConfig({...env, VERCEL_ENV: 'production', VERCEL_GIT_COMMIT_REF: 'develop'}), config);
 assert.deepEqual(catalogConfig({...env, VERCEL_ENV:'preview', VERCEL_GIT_COMMIT_REF:'feature/admin-authentication'}),config);
+assert.deepEqual(catalogConfig({...env, VERCEL_ENV:'preview', VERCEL_GIT_COMMIT_REF:'feature/admin-layout'}),config);
 const result = await fetchCatalog(config, async (url, options) => {
   assert.equal(url, env.SUPABASE_URL + '/rest/v1/rpc/catalog_snapshot');
   assert.deepEqual(options.headers, {apikey: env.SUPABASE_PUBLISHABLE_KEY, 'Content-Type': 'application/json'});

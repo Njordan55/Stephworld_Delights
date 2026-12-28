@@ -6,7 +6,7 @@
 **Project:** Stephworld Delights  
 **Application:** Bakery and cake business website  
 **Architecture:** Modular, responsive, theme-independent  
-**Current Stage:** Digital flyer and catalog — Phase 9.3 authentication implemented, onboarding pending
+**Current Stage:** Digital flyer and catalog — Phase 9.4 Admin layout and navigation implemented, onboarding deferred
 
 ### 1.1 Project Objectives
 
@@ -758,9 +758,17 @@ Administrators can configure and publish the website's appearance without editin
 - Provide a minimal landing page with role, logout and return to the catalog. Keep public account and cart controls disabled.
 - Test local and Vercel-compatible builds, public regressions and Auth behavior. Require successful email delivery and a hosted smoke test before onboarding. See [the Auth runbook](admin-authentication.md).
 
-### Phase 9.4 and later
+### Phase 9.4 acceptance criteria
 
-Defer the complete dashboard, media management and product editing to later phases. E-commerce remains out of scope.
+- Isolate storefront navigation and footer from Admin. Preserve localized public routes, catalog access and the existing authentication and RLS policies.
+- Provide a protected, responsive dashboard showing published catalog counts and featured product links. Display the confirmed email, role and access status on Account. Keep logout available on every protected page.
+- Support Dashboard, Media Library, Categories, Products, Gallery, Business Settings and Account. Mark the five management modules as planned and expose no editing tools.
+- Support English, French and German, shared theme variables, keyboard operation, visible focus, accessible current-page labels, responsive navigation and a skip link.
+- Validate development Production on develop separately from branch Preview settings. Reserve independent infrastructure for future official production.
+
+### Phase 9.5 and later
+
+Start with Media Library and ingestion. Defer product editing, gallery management and business settings to the subsequent roadmap steps. E-commerce remains out of scope.
 
 ### Objective
 

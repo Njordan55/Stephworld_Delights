@@ -176,7 +176,7 @@ Inspected routing, navigation, theme, homepage components, page placeholders, an
 - Added `LanguageSelector.tsx` immediately before the account button: globe, current language name, chevron, active-language check/highlight, translated language names, keyboard navigation, Escape/outside/blur dismissal, and same-page switching with query/hash preservation.
 - Updated navigation and homepage links to the shared locale-aware Link. Locale-stripped pathname matching preserves active sidebar highlights. Kept page layout classes and centralized theme tokens. On phones the logo provides compact branding; full brand text and slogan remain visible from 640px so all header controls fit.
 - Kept desktop expanded/tablet icon-only/phone closed defaults and the 500ms transitions. Account/cart remain disabled through their existing flags. Disabled account implementation is preserved but not mounted, preventing prefetches to unfinished login/register pages. No authentication, commerce, backend, or footer implementation added.
-- Future public pages belong under `[locale]` and should call `prepareLocale(params)`. Future unprefixed admin routes need their own layout/provider. Future CMS content translations remain separate work.
+- Future public pages belong under `[locale]/(storefront)` and should call `prepareLocale(params)`. Future unprefixed admin routes need their own layout/provider. Future CMS content translations remain separate work.
 - Added `scripts/check-messages.mjs` and `npm run check:i18n` for key parity, nonempty text, and valid ICU messages. Add new keys to all three catalogs; use translation hooks/server APIs rather than inline translated strings.
 
 **Validation:**
@@ -855,9 +855,10 @@ The current sequence supersedes earlier phase ordering for catalog work. The pub
 
 1. **9.2** Verify migrations and RLS in an isolated Supabase environment, configure Auth, test session checks and storage boundaries, then verify the published reader with real REST responses.
 2. **9.3** Authenticate invited owners and administrators, enforce session and role checks, and provide a protected landing page. See [the Auth runbook](admin-authentication.md).
-3. **9.4** Build the protected workspace and media ingestion, including poster generation, audio detection and caption handling. Confirm scope before implementation.
-4. **9.5** Add category and product editing, localized drafts, preview, publication and archival.
-5. **9.6** Manage gallery ordering and business settings. Complete accessibility, browser, backup and deployment checks before release. Defer visual theme editing.
+3. **9.4** Build the independent protected Admin shell, dashboard, module navigation and account view. See [Admin layout checks](#step-94--admin-layout-and-navigation).
+4. **9.5** Implement Media Library and ingestion, including poster generation, audio detection and caption handling.
+5. **9.6** Add category and product editing, localized drafts, preview, publication and archival.
+6. **9.7** Manage gallery ordering and business settings. Complete accessibility, browser, backup and deployment checks before release. Defer visual theme editing.
 
 ## Step 9.2.1 — Supabase project setup
 
@@ -874,7 +875,7 @@ The local development reader is configured and verified. No remote resources, cr
 
 The domain stephworld.ndeluma.com uses develop as Vercel Production. Set the five application variables above in that development project's Production scope for develop, and in Preview scoped to feature/supabase-integration when approved. Keep other previews static. Use the same values at build and runtime. No deployment is required for offline tests.
 
-The development project is stephworld-delights-dev (qusdzolrzfbudwzenasy, Ireland). Both the server reader and the local storage operator pin this reference in src/content/config.mjs. The reader checks the explicit development target and matches the URL against the separately configured project reference. When VERCEL_GIT_COMMIT_REF is present, only develop, feature/supabase-integration and feature/admin-authentication are allowed. Verify project identity independently before setting the reference. Reserve separate Vercel and Supabase projects, keys and storage for the future official site. Do not copy development variables there. Published catalog rows and public bucket URLs are accessible anonymously.
+The development project is stephworld-delights-dev (qusdzolrzfbudwzenasy, Ireland). Both the server reader and the local storage operator pin this reference in src/content/config.mjs. The reader checks the explicit development target and matches the URL against the separately configured project reference. When VERCEL_GIT_COMMIT_REF is present, only develop, feature/supabase-integration, feature/admin-authentication and feature/admin-layout are allowed. Verify project identity independently before setting the reference. Reserve separate Vercel and Supabase projects, keys and storage for the future official site. Do not copy development variables there. Published catalog rows and public bucket URLs are accessible anonymously.
 
 Environment changes take effect on a subsequent build and deployment. The build uses the URL to restrict Next Image to the project's public catalog assets. Changing the project or mode requires rebuilding. Publishing content on the same project does not.
 
@@ -911,3 +912,27 @@ After both buckets exist, run `CONTENT_SOURCE=supabase node --env-file=.env.loca
 Phase 9.2 was fast-forwarded to develop at 3e27c66. The feature/admin-authentication upstream starts at that commit. Development migration 20261228102045_admin_authorization adds owner and admin roles and requires a live Auth session for profile access. It is already applied to the development project. The migration depends on the original content migration.
 
 Read [the provisioning, email and test runbook](admin-authentication.md) before onboarding. The application and database checks passed. Custom SMTP, email delivery, permanent invitations and a real Vercel Preview test remain external steps. No dashboard editing, media management or commerce is included.
+
+## Step 9.4 — Admin layout and navigation
+
+Phase 9.3 was pushed to develop at 645bec9. The feature/admin-layout upstream starts at that same revision. The reviewed dependency lockfile passed a clean Node 24 installation and full npm audit. The default branch on GitHub has a separate alert history.
+
+### Architecture
+
+- The shared locale layout owns the language, message provider and theme variables. Only (storefront) renders AppShell, the public sidebar and footer. Moving public pages into this route group preserves all public URLs.
+- The Admin login page has a separate language selector and catalog link. The protected layout renders AdminShell. Each page rechecks the verified session and active role. Only the account page renders the confirmed user email. No service credentials, migrations, new permissions or new write endpoints are needed.
+- The navigation registry in src/admin/navigation.ts defines dashboard, media, categories, products, gallery, business-settings and account. The five planned pages show a clock and localized availability notice. Use a dedicated guarded page and update the registry when a module becomes available. Do not put protected data in client navigation state.
+- The dashboard reads the same anonymous snapshot as the storefront, with published counts, homepage gallery placements and featured product links. Errors display an unavailable state. There is no fallback to seed data in live mode.
+- Desktop uses a full sidebar at 1100 CSS pixels and above. Tablets from 768 pixels use an icon rail and expandable navigation. Smaller screens use the menu button and modal drawer. Escape returns focus to the opener. The language switch preserves the current section.
+
+### Verification and handoff
+
+In application/web use Node 24. Run npm run lint, npm run check:i18n, npm run check:supabase, node scripts/check-content.mjs, npm run build and npx tsc --noEmit --incremental false. Start the build with npm start, then run node scripts/check-admin.mjs 3000 and node scripts/check-routes.mjs 3000. Use node --env-file=.env.local scripts/check-live.mjs only with the approved development catalog.
+
+- **Passed locally** — Webpack with Vercel Production variables for develop and a clean default Turbopack build with Preview variables for feature/admin-layout. The 21 localized protected URLs redirected anonymous visitors to login. All 12 localized form variants, the session API, public catalog comparisons and 21 product detail and inquiry paths passed. Five public routes in each locale retained their footer.
+- **Browser checks** — Chromium at 320, 390, 768, 800, 1100 and 1440 pixels used synthetic Auth responses on an isolated loopback server. Owner and administrator views, inactive denial, skip navigation, drawer keyboard interaction, focus restoration, locale switching, account details, module links and logout passed. Automated axe checks reported no violations on the tested views. These checks do not replace physical-device and screen-reader testing.
+- **Deployment** — stephworld.ndeluma.com intentionally uses develop in the development Vercel project's Production scope. Leave it there. Use the same development variables scoped to feature/admin-layout Preview only after an approved push. Keep the future public production environment separate. The development domain served the Phase 9.3 catalog, anonymous redirect and 401 session check during preparation.
+- **Hosted success** — After an approved Preview and onboarding, sign in with each authorized role. Verify the dashboard matches the public catalog, account shows the correct email and role, sidebar links retain locale, logout denies re-entry and the public catalog stays accessible.
+- **Hosted failure** — If login is unavailable, check branch-scoped environment values and rebuild. For missing access, verify the active profile and Auth session using the [Auth runbook](admin-authentication.md). If private content appears without authorization, stop release and investigate the route guards. Do not bypass RLS or add an operator key to Vercel.
+
+SMTP, permanent invitations and authenticated hosted testing are deferred. Phase 9.5 development can start with the protected Media Library placeholder. Do not enable uploads before separate storage, authorization and file validation checks.
