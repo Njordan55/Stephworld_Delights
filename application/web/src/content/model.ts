@@ -9,7 +9,7 @@ type Asset = RecordBase & {
 
 export type Snapshot = {
   media_assets: Asset[];
-  media_translations: (Translation & {alt: string})[];
+  media_translations: (Translation & {alt: string; captions?:string|null})[];
   categories: (RecordBase & {slug: string; position: number; cover_id: string | null; custom_inquiry: boolean})[];
   category_translations: (Translation & {label: string; description: string})[];
   products: (RecordBase & {slug: string; position: number; featured: boolean; category_id: string})[];
@@ -45,7 +45,7 @@ export function resolveContent(data: Snapshot, locale: string, origin = '') {
       altText: text.alt, isExample: asset.example, isAiGenerated: asset.ai,
       video: asset.kind === 'photo' ? undefined : {
         src: url(asset.path), kind: asset.kind, durationMs: asset.duration_ms,
-        hasAudio: asset.has_audio, audioCodec: asset.audio_codec
+        hasAudio: asset.has_audio, audioCodec: asset.audio_codec, captions:text.captions, language:text.locale
       }
     };
   }

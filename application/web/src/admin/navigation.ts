@@ -2,7 +2,7 @@ import {Building2, CircleUserRound, Images, LayoutDashboard, Package, GalleryHor
 
 export const sections = [
   {slug:'', label:'dashboard', icon:LayoutDashboard, planned:false},
-  {slug:'media', label:'media', icon:Images, planned:true},
+  {slug:'media', label:'media', icon:Images, planned:false},
   {slug:'categories', label:'categories', icon:Tags, planned:true},
   {slug:'products', label:'products', icon:Package, planned:true},
   {slug:'gallery', label:'gallery', icon:GalleryHorizontal, planned:true},

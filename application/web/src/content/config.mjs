@@ -11,7 +11,7 @@ export function catalogConfig(env) {
   if (env.CATALOG_TARGET !== 'development' || ref !== developmentProject) {
     throw new Error('Set CATALOG_TARGET=development and the approved SUPABASE_DEV_PROJECT_REF');
   }
-  if (env.VERCEL_GIT_COMMIT_REF && !['develop', 'feature/supabase-integration', 'feature/admin-authentication', 'feature/admin-layout'].includes(env.VERCEL_GIT_COMMIT_REF)) {
+  if (env.VERCEL_GIT_COMMIT_REF && !['develop', 'feature/supabase-integration', 'feature/admin-authentication', 'feature/admin-layout', 'feature/admin-media-library'].includes(env.VERCEL_GIT_COMMIT_REF)) {
     throw new Error('Development catalog is disabled on this branch');
   }
   const origin = env.SUPABASE_URL;

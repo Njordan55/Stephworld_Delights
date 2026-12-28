@@ -61,3 +61,4 @@ for (const invalid of [{...user,is_anonymous:true},{...user,email_confirmed_at:n
 }
 await assert.rejects(activeAdmin(config,'fixture',async () => new Response(null,{status:503})),
   {message:'Administrator check unavailable'});
+assert.deepEqual(catalogConfig({...env,VERCEL_ENV:'preview',VERCEL_GIT_COMMIT_REF:'feature/admin-media-library'}),config);

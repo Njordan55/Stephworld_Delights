@@ -856,7 +856,7 @@ The current sequence supersedes earlier phase ordering for catalog work. The pub
 1. **9.2** Verify migrations and RLS in an isolated Supabase environment, configure Auth, test session checks and storage boundaries, then verify the published reader with real REST responses.
 2. **9.3** Authenticate invited owners and administrators, enforce session and role checks, and provide a protected landing page. See [the Auth runbook](admin-authentication.md).
 3. **9.4** Build the independent protected Admin shell, dashboard, module navigation and account view. See [Admin layout checks](#step-94--admin-layout-and-navigation).
-4. **9.5** Implement Media Library and ingestion, including poster generation, audio detection and caption handling.
+4. **9.5** Implement [Media Library and ingestion](media-library.md), including poster generation, audio detection and caption handling.
 5. **9.6** Add category and product editing, localized drafts, preview, publication and archival.
 6. **9.7** Manage gallery ordering and business settings. Complete accessibility, browser, backup and deployment checks before release. Defer visual theme editing.
 
@@ -875,7 +875,7 @@ The local development reader is configured and verified. No remote resources, cr
 
 The domain stephworld.ndeluma.com uses develop as Vercel Production. Set the five application variables above in that development project's Production scope for develop, and in Preview scoped to feature/supabase-integration when approved. Keep other previews static. Use the same values at build and runtime. No deployment is required for offline tests.
 
-The development project is stephworld-delights-dev (qusdzolrzfbudwzenasy, Ireland). Both the server reader and the local storage operator pin this reference in src/content/config.mjs. The reader checks the explicit development target and matches the URL against the separately configured project reference. When VERCEL_GIT_COMMIT_REF is present, only develop, feature/supabase-integration, feature/admin-authentication and feature/admin-layout are allowed. Verify project identity independently before setting the reference. Reserve separate Vercel and Supabase projects, keys and storage for the future official site. Do not copy development variables there. Published catalog rows and public bucket URLs are accessible anonymously.
+The development project is stephworld-delights-dev (qusdzolrzfbudwzenasy, Ireland). Both the server reader and the local storage operator pin this reference in src/content/config.mjs. The reader checks the explicit development target and matches the URL against the separately configured project reference. When VERCEL_GIT_COMMIT_REF is present, only develop, feature/supabase-integration, feature/admin-authentication, feature/admin-layout and feature/admin-media-library are allowed. Verify project identity independently before setting the reference. Reserve separate Vercel and Supabase projects, keys and storage for the future official site. Do not copy development variables there. Published catalog rows and public bucket URLs are accessible anonymously.
 
 Environment changes take effect on a subsequent build and deployment. The build uses the URL to restrict Next Image to the project's public catalog assets. Changing the project or mode requires rebuilding. Publishing content on the same project does not.
 
@@ -936,3 +936,10 @@ In application/web use Node 24. Run npm run lint, npm run check:i18n, npm run ch
 - **Hosted failure** — If login is unavailable, check branch-scoped environment values and rebuild. For missing access, verify the active profile and Auth session using the [Auth runbook](admin-authentication.md). If private content appears without authorization, stop release and investigate the route guards. Do not bypass RLS or add an operator key to Vercel.
 
 SMTP, permanent invitations and authenticated hosted testing are deferred. Phase 9.5 development can start with the protected Media Library placeholder. Do not enable uploads before separate storage, authorization and file validation checks.
+
+
+## Step 9.5 — Media Library and ingestion
+
+Phase 9.4 was fast-forwarded into develop at 9001e5b. The feature/admin-media-library upstream starts at that same revision. The development migration 20261228105247_media_library is already applied. No bucket policy changes were made.
+
+The protected media route replaces the planned Media Library entry. The [operator and validation guide](media-library.md) covers supported formats, scoped transfers, lifecycle, captions, cleanup and evidence. The other four management modules remain planned. Phase 9.6 can reuse stable media IDs and the dependency checks when implementing category and product editing. Keep archived and draft media out of public selections. Do not change the development Production branch mapping.

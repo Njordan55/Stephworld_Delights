@@ -8,7 +8,10 @@ export default function ProductImage({image, alt, enlarged = false}: {
 }) {
   if (enlarged && image.video) return (
     <video key={image.video.src} className="h-full w-full object-contain" controls playsInline
-      preload="metadata" poster={image.src} src={image.video.src} aria-label={alt} />
+      preload="metadata" poster={image.src} src={image.video.src} aria-label={alt}>
+      {image.video.captions && <track kind="captions" default srcLang={image.video.language}
+        src={'data:text/vtt;charset=utf-8,'+encodeURIComponent(image.video.captions)}/>}
+    </video>
   );
   const crop = image.crop;
   // A persistent sidebar can keep details stacked at small desktop widths.

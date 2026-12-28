@@ -37,3 +37,19 @@ assert.equal((await request('/api/auth/signup',{
   method:'POST',headers:{origin:origin.replace('http:', 'https:')},body:new URLSearchParams({locale:'en'})
 })).status,404);
 console.log('Localized forms, anonymous guards, invalid sessions, cross-origin submissions and registration checks passed');
+
+for (const path of ['/api/admin/media','/api/admin/media?id=unknown&part=file']) {
+  const result = await request(path);
+  assert.equal(result.status,401);
+  assert.match(result.headers.get('cache-control'), /no-store/);
+}
+for (const action of ['sign','finish','cancel','save','delete','cleanup']) {
+  for (const [source,status] of [['https://example.com',403],[origin.replace('http:', 'https:'),401]]) {
+    const result = await request('/api/admin/media',{
+      method:'POST',headers:{origin:source,'Content-Type':'application/json'},
+      body:JSON.stringify({action})
+    });
+    assert.equal(result.status,status,action);
+  }
+}
+console.log('Anonymous media previews, writes and cross-origin checks passed');
