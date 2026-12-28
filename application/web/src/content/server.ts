@@ -13,3 +13,10 @@ export const getContent = cache(async (locale: string) => {
   const snapshot: Snapshot = await fetchCatalog(config);
   return resolveContent(snapshot, locale, config.origin);
 });
+
+export async function getActiveAdminId(accessToken: string | undefined) {
+  const config = catalogConfig(process.env);
+  if (!config) return null;
+  const {activeAdmin} = await import('./admin-session.mjs');
+  return activeAdmin(config, accessToken);
+}

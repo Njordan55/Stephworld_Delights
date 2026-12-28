@@ -6,7 +6,7 @@
 **Project:** Stephworld Delights  
 **Application:** Bakery and cake business website  
 **Architecture:** Modular, responsive, theme-independent  
-**Current Stage:** Digital flyer and catalog — Step 9.1 Admin foundation
+**Current Stage:** Digital flyer and catalog — Phase 9.2 verified, ready for Phase 9.3 development
 
 ### 1.1 Project Objectives
 
@@ -33,7 +33,7 @@ The website must also provide an Admin Dashboard that allows authorized administ
 | PostgreSQL | Target database |
 | Supabase | Target backend, authentication and storage |
 
-Supabase is the implementation target. The public site runs on local content by default. No project has been provisioned.
+Supabase is the implementation target. The public site runs on local content by default. Live development project verification is pending.
 
 ### 1.3 Architectural Principles
 
@@ -741,6 +741,14 @@ Administrators can configure and publish the website's appearance without editin
 - Derive filters, labels, inquiry options and validation from published categories.
 - Make publications visible on the next server request without rebuilding in Supabase mode.
 - Keep the scope to a digital flyer and catalog. See [the implementation sequence](dev_steps.md#step-91--admin-foundation-and-content-architecture).
+
+### Phase 9.2 acceptance criteria
+
+- Preserve explicit static mode and allow the isolated development catalog on develop, including Vercel Production for stephworld.ndeluma.com.
+- Match the development project reference and origin. Reserve independent infrastructure and credentials for the official site.
+- Verify migrations, anonymous read restrictions, administrator permissions, publication and archival against the approved development project.
+- Verify the original catalog in all three languages, six shared photographs, gallery crops, private drafts and published video delivery. Keep privileged keys outside the application.
+- Require live integration evidence before Phase 9.3. See [the integration checklist](dev_steps.md#phase-92-integration-checklist).
 
 ### Objective
 
