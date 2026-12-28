@@ -854,9 +854,10 @@ The current sequence supersedes earlier phase ordering for catalog work. The pub
 ### Roadmap
 
 1. **9.2** Verify migrations and RLS in an isolated Supabase environment, configure Auth, test session checks and storage boundaries, then verify the published reader with real REST responses.
-2. **9.3** Add protected administrator navigation and media ingestion, including poster generation, audio detection and caption handling.
-3. **9.4** Add category and product editing, localized drafts, preview, publication and archival.
-4. **9.5** Manage gallery ordering and business settings. Complete accessibility, browser, backup and deployment checks before release. Defer visual theme editing.
+2. **9.3** Authenticate invited owners and administrators, enforce session and role checks, and provide a protected landing page. See [the Auth runbook](admin-authentication.md).
+3. **9.4** Build the protected workspace and media ingestion, including poster generation, audio detection and caption handling. Confirm scope before implementation.
+4. **9.5** Add category and product editing, localized drafts, preview, publication and archival.
+5. **9.6** Manage gallery ordering and business settings. Complete accessibility, browser, backup and deployment checks before release. Defer visual theme editing.
 
 ## Step 9.2.1 — Supabase project setup
 
@@ -873,7 +874,7 @@ The local development reader is configured and verified. No remote resources, cr
 
 The domain stephworld.ndeluma.com uses develop as Vercel Production. Set the five application variables above in that development project's Production scope for develop, and in Preview scoped to feature/supabase-integration when approved. Keep other previews static. Use the same values at build and runtime. No deployment is required for offline tests.
 
-The development project is stephworld-delights-dev (qusdzolrzfbudwzenasy, Ireland). Both the server reader and the local storage operator pin this reference in src/content/config.mjs. The reader checks the explicit development target and matches the URL against the separately configured project reference. When VERCEL_GIT_COMMIT_REF is present, only develop and feature/supabase-integration are allowed. Verify project identity independently before setting the reference. Reserve separate Vercel and Supabase projects, keys and storage for the future official site. Do not copy development variables there. Published catalog rows and public bucket URLs are accessible anonymously.
+The development project is stephworld-delights-dev (qusdzolrzfbudwzenasy, Ireland). Both the server reader and the local storage operator pin this reference in src/content/config.mjs. The reader checks the explicit development target and matches the URL against the separately configured project reference. When VERCEL_GIT_COMMIT_REF is present, only develop, feature/supabase-integration and feature/admin-authentication are allowed. Verify project identity independently before setting the reference. Reserve separate Vercel and Supabase projects, keys and storage for the future official site. Do not copy development variables there. Published catalog rows and public bucket URLs are accessible anonymously.
 
 Environment changes take effect on a subsequent build and deployment. The build uses the URL to restrict Next Image to the project's public catalog assets. Changing the project or mode requires rebuilding. Publishing content on the same project does not.
 
@@ -903,3 +904,10 @@ The following checklist also covers future clean environments. Do not enable the
 ### Disposable development access tests
 
 After both buckets exist, run `CONTENT_SOURCE=supabase node --env-file=.env.local scripts/check-access.mjs --test=<project-ref>` with the temporary operator key supplied only to that process. Requires ffmpeg and ffprobe. The test creates a confirmed fixture account without sending mail. Review the printed SQL and execute only the scoped fixture statements through the project owner connection, then enter `done` at each prompt. The operator key has no direct profile insert permission. The script tests the same session before activation and after revocation, REST visibility, anonymous upload denial, private reads, public byte ranges and decoding of temporary MP4s with and without audio. It removes its objects, test category and Auth account. Check for remaining fixtures after any interruption. Never grant a real account access as part of this test.
+
+
+## Step 9.3 — Administrator authentication and authorization
+
+Phase 9.2 was fast-forwarded to develop at 3e27c66. The feature/admin-authentication upstream starts at that commit. Development migration 20261228102045_admin_authorization adds owner and admin roles and requires a live Auth session for profile access. It is already applied to the development project. The migration depends on the original content migration.
+
+Read [the provisioning, email and test runbook](admin-authentication.md) before onboarding. The application and database checks passed. Custom SMTP, email delivery, permanent invitations and a real Vercel Preview test remain external steps. No dashboard editing, media management or commerce is included.

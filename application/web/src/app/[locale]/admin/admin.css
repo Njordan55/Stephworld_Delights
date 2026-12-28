@@ -1,0 +1,24 @@
+.admin-area { padding-top: calc(var(--swd-navigation-height) + 3rem); }
+.admin-area h1 { font-size: 1.65rem; font-weight: 650; line-height: 1.25; }
+.admin-area form { display: grid; gap: 1rem; margin-block: 1.5rem; }
+.admin-area label { font-weight: 600; }
+.admin-area input, .admin-area button {
+    display: block;
+    width: 100%;
+    padding: .8rem 1rem;
+    border-radius: var(--swd-radius-default);
+}
+.admin-area input {
+    margin-top: .35rem;
+    font-weight: 400;
+    background: var(--swd-background);
+    border: 1px solid var(--swd-secondary);
+}
+.admin-area button {
+    cursor: pointer;
+    background: var(--swd-foreground);
+    color: var(--swd-background);
+    font-weight: 600;
+}
+.admin-area a { text-decoration: underline; text-underline-offset: .2em; }
+.admin-area :focus-visible { outline: 2px solid var(--swd-primary); outline-offset: 3px; }

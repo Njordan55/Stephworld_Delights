@@ -1,7 +1,7 @@
 // Server callers must supply the current request's access token on every check.
 // Never use this session for the public snapshot or substitute an operator key.
 /** @param {{origin:string,key:string}} config @param {string | undefined} token */
-export async function activeAdmin({origin, key}, token, request = fetch) {
+export async function adminIdentity({origin, key}, token, request = fetch) {
   if (!token || /\s/.test(token)) return null;
   /** @param {string} path */
   async function read(path) {
@@ -16,8 +16,14 @@ export async function activeAdmin({origin, key}, token, request = fetch) {
   }
   const user = await read('/auth/v1/user');
   if (!user?.id || user.is_anonymous || !user.email_confirmed_at) return null;
-  const profiles = await read('/rest/v1/admin_profiles?select=user_id,active&user_id=eq.' +
+  const profiles = await read('/rest/v1/admin_profiles?select=user_id,active,role&user_id=eq.' +
     encodeURIComponent(user.id));
   return Array.isArray(profiles) && profiles.length === 1 &&
-    profiles[0]?.user_id === user.id && profiles[0].active === true ? user.id : null;
+    profiles[0]?.user_id === user.id && profiles[0].active === true &&
+    ['admin','owner'].includes(profiles[0].role)
+    ? {id:user.id,role:profiles[0].role} : null;
+}
+
+export async function activeAdmin(config, token, request = fetch) {
+  return (await adminIdentity(config,token,request))?.id ?? null;
 }

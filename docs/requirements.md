@@ -6,7 +6,7 @@
 **Project:** Stephworld Delights  
 **Application:** Bakery and cake business website  
 **Architecture:** Modular, responsive, theme-independent  
-**Current Stage:** Digital flyer and catalog — Phase 9.2 verified, ready for Phase 9.3 development
+**Current Stage:** Digital flyer and catalog — Phase 9.3 authentication implemented, onboarding pending
 
 ### 1.1 Project Objectives
 
@@ -749,6 +749,18 @@ Administrators can configure and publish the website's appearance without editin
 - Verify migrations, anonymous read restrictions, administrator permissions, publication and archival against the approved development project.
 - Verify the original catalog in all three languages, six shared photographs, gallery crops, private drafts and published video delivery. Keep privileged keys outside the application.
 - Require live integration evidence before Phase 9.3. See [the integration checklist](dev_steps.md#phase-92-integration-checklist).
+
+### Phase 9.3 acceptance criteria
+
+- Keep the EN, FR and DE catalog anonymous. Support invite-only administrator login, logout, invitation acceptance and recovery using the existing theme.
+- Allow only verified, active owner and admin profiles with a current Supabase session. Restrict provisioning, role changes and reactivation to trusted operators. Recheck access for each protected page, server action and API request.
+- Keep access tokens in short-lived HTTP-only cookies. Deny expired sessions, replay after logout, unauthorized writes and self-promotion. Never expose a privileged key to the application.
+- Provide a minimal landing page with role, logout and return to the catalog. Keep public account and cart controls disabled.
+- Test local and Vercel-compatible builds, public regressions and Auth behavior. Require successful email delivery and a hosted smoke test before onboarding. See [the Auth runbook](admin-authentication.md).
+
+### Phase 9.4 and later
+
+Defer the complete dashboard, media management and product editing to later phases. E-commerce remains out of scope.
 
 ### Objective
 
